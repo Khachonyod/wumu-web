@@ -32,4 +32,21 @@ export interface DeckFilters {
     maxPrice?: number;
     minDiscount?: number;
     limit?: number;
+    hasTrailer?: boolean;
+    freeToKeep?: boolean;
+}
+
+export interface SteamNewsArticle {
+    gid: string;
+    appId: number;
+    gameName: string;
+    headerImage: string | null;
+    discountPercent: number;
+    title: string;
+    url: string;
+    author: string;
+    feedLabel: string;
+    date: number;
+    summary: string;
+    bannerImage: string | null;
 }

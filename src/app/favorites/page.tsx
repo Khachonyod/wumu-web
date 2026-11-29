@@ -55,19 +55,19 @@ export default function FavoritesPage() {
         <div className="mx-auto max-w-5xl px-4 py-8">
             <div className="mb-6 flex items-center justify-between">
                 <h1 className="flex items-center gap-2 text-2xl font-bold text-white">
-                    <Heart className="h-6 w-6 text-emerald-400" />
-                    คลังเกมที่ถูกใจ ({items.length})
+                    <Heart className="h-6 w-6 text-[#3FE0D0]" />
+                    Favorites ({items.length})
                 </h1>
             </div>
 
             {items.length === 0 ? (
-                <div className="rounded-2xl border border-dashed border-zinc-800 bg-zinc-900/40 p-12 text-center">
-                    <p className="text-zinc-300">ยังไม่มีเกมในคลัง Favorite</p>
+                <div className="rounded-2xl border border-[#0E6E8A]/40 bg-[#1C1A40]/40 p-12 text-center">
+                    <p className="text-zinc-300">Hmm, nothing to see here.</p>
                     <Link
                         href="/"
-                        className="mt-4 inline-block rounded-xl bg-emerald-500 px-4 py-2 text-sm font-semibold text-zinc-950 hover:bg-emerald-400"
+                        className="mt-4 inline-block rounded-xl bg-[#0B0A18] px-4 py-2 text-sm font-semibold text-white hover:bg-[#0B0A18]/20"
                     >
-                        กลับไปปัดหาเกม
+                        Return
                     </Link>
                 </div>
             ) : (
@@ -75,11 +75,11 @@ export default function FavoritesPage() {
                     {items.map(({ game }) => (
                         <div
                             key={game.id}
-                            className="flex flex-col overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900"
+                            className="flex flex-col overflow-hidden rounded-2xl border border-[#1C1A40] bg-[#1C1A40]/60 transition hover:border-[#0E6E8A]"
                         >
                             <div
                                 onClick={() => setSelectedGame(game)}
-                                className="relative aspect-[460/215] cursor-pointer bg-zinc-800"
+                                className="relative aspect-[460/215] cursor-pointer bg-[#0B0A18]"
                             >
                                 {game.headerImage && (
                                     <img
@@ -89,11 +89,11 @@ export default function FavoritesPage() {
                                     />
                                 )}
                                 {game.isOnSale ? (
-                                    <span className="absolute top-2.5 right-2.5 rounded-md bg-emerald-500 px-2 py-0.5 text-xs font-bold text-zinc-950">
+                                    <span className="absolute top-2.5 right-2.5 rounded-md bg-[#3FE0D0] px-2 py-0.5 text-xs font-bold text-[#0B0A18]">
                                         กำลังลดอยู่ -{game.discountPercent}%
                                     </span>
                                 ) : (
-                                    <span className="absolute top-2.5 right-2.5 rounded-md bg-zinc-800/90 px-2 py-0.5 text-xs font-semibold text-amber-300">
+                                    <span className="absolute top-2.5 right-2.5 rounded-md bg-[#0B0A18]/90 px-2 py-0.5 text-xs font-semibold text-amber-300">
                                         หมดโปรแล้ว
                                     </span>
                                 )}
@@ -103,17 +103,17 @@ export default function FavoritesPage() {
                                 <div>
                                     <h2
                                         onClick={() => setSelectedGame(game)}
-                                        className="line-clamp-1 cursor-pointer font-bold text-white hover:text-emerald-300"
+                                        className="line-clamp-1 cursor-pointer font-bold text-white hover:text-[#3FE0D0]"
                                     >
                                         {game.name}
                                     </h2>
 
                                     <div className="mt-1.5 flex items-baseline gap-2">
                                         {game.isFree ? (
-                                            <span className="font-bold text-emerald-400">เล่นฟรี</span>
+                                            <span className="font-bold text-[#3FE0D0]">เล่นฟรี</span>
                                         ) : (
                                             <>
-                                                <span className="text-lg font-bold text-emerald-400">
+                                                <span className="text-lg font-bold text-[#3FE0D0]">
                                                     {formatBaht(game.priceFinal)}
                                                 </span>
                                                 {game.isOnSale && game.priceInitial > game.priceFinal && (
@@ -126,12 +126,12 @@ export default function FavoritesPage() {
                                     </div>
                                 </div>
 
-                                <div className="flex items-center justify-between border-t border-zinc-800 pt-3">
+                                <div className="flex items-center justify-between border-t border-[#1C1A40] pt-3">
                                     <a
                                         href={`https://store.steampowered.com/app/${game.steamAppId}`}
                                         target="_blank"
                                         rel="noreferrer"
-                                        className="flex items-center gap-1 text-xs text-zinc-400 hover:text-white"
+                                        className="flex items-center gap-1 text-xs text-zinc-400 hover:text-[#3FE0D0]"
                                     >
                                         เปิด Steam
                                         <ExternalLink className="h-3.5 w-3.5" />

@@ -1,4 +1,4 @@
-import type { DeckFilters, FavoriteItem, Game, SwipeAction } from '@/types/game';
+import type { DeckFilters, FavoriteItem, Game, SteamNewsArticle, SwipeAction } from '@/types/game';
 import { getGuestId } from './guest-id';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3000';
@@ -72,4 +72,12 @@ export function syncMoreGames() {
     return apiFetch<{ created: number; skipped?: boolean }>('/steam-sync/more', {
         method: 'POST',
     });
+}
+
+export function fetchFreeToKeepGames(): Promise<Game[]> {
+    return apiFetch<Game[]>('/games/free-to-keep');
+}
+
+export function fetchSteamNews(): Promise<SteamNewsArticle[]> {
+    return apiFetch<SteamNewsArticle[]>('/games/news');
 }
